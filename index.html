@@ -51,11 +51,16 @@ a:focus-visible{outline:3px solid var(--ivory);outline-offset:4px}
 
 /* HERO */
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;border-top:0;padding:4rem 0}
+.hero-grid{display:grid;gap:3rem}
 .name{font-family:var(--serif);font-weight:300;color:var(--ivory);text-transform:uppercase;letter-spacing:.06em;line-height:1;font-size:clamp(2.6rem,12vw,6.5rem)}
 .name span{display:block}
 .rule{width:64px;height:1px;background:var(--gold);margin:2rem 0}
 .hero h1{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--ivory);font-size:clamp(1.6rem,5.5vw,2.6rem);line-height:1.2;max-width:22ch}
 .lead{max-width:34rem;margin:1.25rem 0 0}
+
+/* HERO PHOTO: portrait with a thin offset gold frame, same as the work images */
+.portrait{margin:8px;width:calc(100% - 16px);max-width:320px;outline:1px solid var(--line);outline-offset:8px;background:#23211C}
+.portrait img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:top center}
 
 /* ABOUT */
 .big{font-family:var(--serif);font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.4;color:var(--ivory);max-width:44rem}
@@ -99,6 +104,9 @@ a:focus-visible{outline:3px solid var(--ivory);outline-offset:4px}
 @media(min-width:720px){
   .wrap{padding:0 2rem}
   section{padding:6rem 0}
+  .hero-grid{grid-template-columns:1.2fr .8fr;align-items:center;gap:4rem}
+  .hero .name{font-size:clamp(2.6rem,7vw,5.25rem)}
+  .portrait{justify-self:end;max-width:380px}
   .cols,.cards,.steps{grid-template-columns:1fr 1fr}
   .span{grid-column:1/-1}
   .work{grid-template-columns:1fr 1fr;align-items:center;gap:3.5rem}
@@ -118,12 +126,19 @@ a:focus-visible{outline:3px solid var(--ivory);outline-offset:4px}
 <!-- 1. HERO -->
 <section class="hero">
   <div class="wrap fade">
-    <p class="eyebrow">Freelance Graphic Designer</p>
-    <p class="name"><span>Arjhay</span><span>Watcherman</span></p>
-    <div class="rule"></div>
-    <h1>Your Ideas, Turned Into Professional Designs.</h1>
-    <p class="lead">I help businesses, entrepreneurs, and individuals build a strong visual identity through customized graphic design and branding.</p>
-    <p class="cta"><a class="btn" href="mailto:arjhaywatcherman@gmail.com?subject=Start%20Your%20Project">Start Your Project</a></p>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Freelance Graphic Designer</p>
+        <p class="name"><span>Arjhay</span><span>Watcherman</span></p>
+        <div class="rule"></div>
+        <h1>Your Ideas, Turned Into Professional Designs.</h1>
+        <p class="lead">I help businesses, entrepreneurs, and individuals build a strong visual identity through customized graphic design and branding.</p>
+        <p class="cta"><a class="btn" href="mailto:arjhaywatcherman@gmail.com?subject=Start%20Your%20Project">Start Your Project</a></p>
+      </div>
+      <figure class="portrait">
+        <img src="images/arjhay-hero.jpg" width="1000" height="1500" fetchpriority="high" alt="Arjhay Watcherman, freelance graphic designer, seated in a brown leather armchair in a dark green suit">
+      </figure>
+    </div>
   </div>
 </section>
 
