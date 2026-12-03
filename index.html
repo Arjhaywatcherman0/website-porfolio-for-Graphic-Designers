@@ -59,7 +59,7 @@ a:focus-visible{outline:3px solid var(--ivory);outline-offset:4px}
 .lead{max-width:34rem;margin:1.25rem 0 0}
 
 /* HERO PHOTO: portrait with a thin offset gold frame, same as the work images */
-.portrait{margin:8px;width:calc(100% - 16px);max-width:380px;outline:1px solid var(--line);outline-offset:8px;background:#23211C}
+.portrait{margin:8px;width:calc(100% - 16px);max-width:440px;outline:1px solid var(--line);outline-offset:8px;background:#23211C}
 .portrait img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:top center}
 
 /* ABOUT */
@@ -104,13 +104,22 @@ a:focus-visible{outline:3px solid var(--ivory);outline-offset:4px}
 @media(min-width:720px){
   .wrap{padding:0 2rem}
   section{padding:6rem 0}
-  .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:4rem}
-  .hero .name{font-size:clamp(2.6rem,6.2vw,4.9rem)}
-  .portrait{justify-self:end;max-width:450px}
+  .hero .wrap{max-width:1240px}
+  .hero-grid{grid-template-columns:.95fr 1.05fr;align-items:center;gap:3rem}
+  .hero .name{font-size:clamp(2.6rem,5.2vw,4.6rem)}
+  .portrait{justify-self:end;max-width:560px}
   .cols,.cards,.steps{grid-template-columns:1fr 1fr}
   .span{grid-column:1/-1}
   .work{grid-template-columns:1fr 1fr;align-items:center;gap:3.5rem}
   .work:nth-of-type(even) .shot{order:2}
+}
+
+/* WIDE SCREENS (PC): bigger hero photo */
+@media(min-width:1100px){
+  .hero .wrap{max-width:1400px}
+  .hero-grid{grid-template-columns:.85fr 1.15fr;gap:3rem}
+  .hero .name{font-size:clamp(3rem,5vw,4.8rem)}
+  .portrait{max-width:640px}
 }
 
 /* MOTION: one gentle fade on the hero, switched off for people who ask for less motion */
